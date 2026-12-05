@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ANotes - Adam Novotny</title><link>https://adamnovotny.com/</link><description/><atom:link href="https://adamnovotny.com/feeds/adam-novotny.rss.xml" rel="self"/><lastBuildDate>Sun, 22 Nov 2026 00:00:00 +0000</lastBuildDate><item><title>Machine Learning Notes</title><link>https://adamnovotny.com/blog/machine-learning-notes.html</link><description>&lt;h4&gt;1 | Problem framing and experimental design&lt;/h4&gt;
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ANotes - Adam Novotny</title><link>https://adamnovotny.com/</link><description/><atom:link href="https://adamnovotny.com/feeds/adam-novotny.rss.xml" rel="self"/><lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0000</lastBuildDate><item><title>Prague Metropolitan Plan | 3D Visualization</title><link>https://adamnovotny.com/blog/prague-metropolitan-plan.html</link><description>&lt;p&gt;&lt;iframe
+  title="Prague Metropolitan Plan visualization"
+  src="/pages/prague-metro.html"
+  style="display: block; width: 100vw; height: calc(100vh - 76px); min-height: 600px; margin-left: calc(50% - 50vw); border: 0;"
+  loading="eager"
+  allowfullscreen&gt;
+&lt;/iframe&gt;
+&lt;/p&gt;</description><dc:creator xmlns:dc="http://purl.org/dc/elements/1.1/">Adam Novotny</dc:creator><pubDate>Sat, 05 Dec 2026 00:00:00 +0000</pubDate><guid>tag:adamnovotny.com,2026-12-05:/blog/prague-metropolitan-plan.html</guid><category>Other</category></item><item><title>Machine Learning Notes</title><link>https://adamnovotny.com/blog/machine-learning-notes.html</link><description>&lt;h4&gt;1 | Problem framing and experimental design&lt;/h4&gt;
 &lt;ul&gt;
 &lt;li&gt;
 &lt;p&gt;Specify prediction target, prediction time, decision threshold, intervention, utility and the cost of errors. Classify as regression, ranking, classification, forecasting, clustering, anomaly detection or causal estimation.&lt;/p&gt;

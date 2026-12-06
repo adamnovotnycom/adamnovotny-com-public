@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="A 90-second 3D overview of Prague's Metropolitan Plan / 90sekundový 3D přehled Metropolitního plánu Prahy.">
+  <meta name="description" content="A 60-second 3D overview of Prague's Metropolitan Plan / 60sekundový 3D přehled Metropolitního plánu Prahy.">
   <meta name="status" content="skip">
   <meta name="robots" content="noindex, nofollow">
   <title>Prague 2050 / Praha 2050 — Metropolitan Plan / Metropolitní plán</title>
@@ -24,6 +24,8 @@
     .count { color:var(--accent); font:500 clamp(24px,4vw,52px)/.88 ui-monospace,SFMono-Regular,Menlo,monospace; letter-spacing:-.07em; }
     .count small { font-size:.22em; letter-spacing:.06em; }
     .story { position:fixed; z-index:3; left:clamp(16px,4vw,56px); top:50%; width:min(360px,calc(100vw - 32px)); transform:translateY(-49%); pointer-events:none; text-shadow:0 2px 18px rgba(0,0,0,.74); }
+    .story-cs { right:clamp(16px,4vw,56px); left:auto; text-align:right; }
+    .story-cs h1,.story-cs .lede { margin-left:auto; }
     .eyebrow { margin:0 0 9px; color:var(--accent); font-size:9px; font-weight:850; letter-spacing:.13em; text-transform:uppercase; }
     .eyebrow .cs { display:block; margin-top:2px; font-size:.78em; font-weight:650; letter-spacing:.08em; text-transform:none; }
     h1 { max-width:12em; margin:0; font-size:clamp(25px,4vw,54px); font-weight:560; letter-spacing:-.045em; line-height:.96; text-wrap:balance; }
@@ -32,7 +34,7 @@
     .lede .cs { display:block; margin-top:5px; color:var(--muted); font-size:.86em; }
     .chapter { transition:opacity .28s ease,transform .28s ease; }
     .chapter.changing { opacity:0; transform:translateY(7px); }
-    .legend { position:fixed; z-index:3; right:clamp(15px,2.2vw,30px); top:50%; transform:translateY(-50%); display:grid; gap:9px; width:min(205px,24vw); margin:0; padding:0; list-style:none; color:var(--muted); font-size:8px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
+    .legend { position:fixed; z-index:3; right:clamp(15px,2.2vw,30px); top:clamp(76px,14vh,120px); display:grid; gap:9px; width:min(205px,24vw); margin:0; padding:0; list-style:none; color:var(--muted); font-size:8px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; }
     .legend li { display:flex; align-items:flex-start; gap:8px; opacity:.42; transition:opacity .3s,color .3s; }
     .legend li.active { color:var(--ink); opacity:1; }
     .legend .cs { display:block; margin-top:2px; font-size:.88em; font-weight:500; letter-spacing:.04em; text-transform:none; }
@@ -58,7 +60,7 @@
     .info-card .control { display:block; margin-top:20px; }
     .noscript,.webgl-error { position:fixed; z-index:10; inset:0; display:grid; place-items:center; padding:24px; background:#091115; color:white; text-align:center; }
     @media (max-width:760px) {
-      .story { top:44%; transform:translateY(-50%); width:min(300px,calc(100vw - 32px)); }
+      .story { top:44%; transform:translateY(-50%); width:calc(50vw - 24px); }
       .lede { max-width:28em; }
       .legend { display:none; }
       .controls { grid-template-columns:auto 1fr; gap:10px; }
@@ -73,12 +75,17 @@
     <div id="scene" aria-hidden="true"></div><div class="wash" aria-hidden="true"></div>
     <header class="topbar">
       <div class="brand">Prague 2050 · Metropolitan Plan<span lang="cs">Praha 2050 · Metropolitní plán</span></div>
-      <div class="count"><span id="seconds">00</span><small> / 90 s</small></div>
+      <div class="count"><span id="seconds">00</span><small> / 60 s</small></div>
     </header>
     <section class="story" aria-live="polite"><div class="chapter" id="chapter">
-      <p class="eyebrow" id="eyebrow">01 — All Prague<span class="cs" lang="cs">Celá Praha</span></p>
-      <h1 id="headline">57 city districts. One plan.<span class="cs" lang="cs">57 městských částí. Jeden plán.</span></h1>
-      <p class="lede" id="lede">The complete, exact city boundary from IPR Prague open data.<span class="cs" lang="cs">Přesná hranice celého města podle otevřených dat IPR Praha.</span></p>
+      <p class="eyebrow" id="eyebrow">01 — All Prague</p>
+      <h1 id="headline">57 city districts. One plan.</h1>
+      <p class="lede" id="lede">The complete, exact city boundary from IPR Prague open data.</p>
+    </div></section>
+    <section class="story story-cs" lang="cs"><div class="chapter" id="chapter-cs">
+      <p class="eyebrow"><span class="cs" id="eyebrow-cs">Celá Praha</span></p>
+      <h1><span class="cs" id="headline-cs">57 městských částí. Jeden plán.</span></h1>
+      <p class="lede"><span class="cs" id="lede-cs">Přesná hranice celého města podle otevřených dat IPR Praha.</span></p>
     </div></section>
     <ul class="legend" aria-hidden="true">
       <li data-layer="city"><span class="swatch"></span><span>City districts<span class="cs" lang="cs">Městské části</span></span></li>
@@ -88,7 +95,7 @@
     </ul>
     <div class="controls" aria-label="Animation controls / Ovládání animace">
       <button class="control" id="play" type="button" aria-pressed="false">Pause<span class="cs" lang="cs">Pozastavit</span></button>
-      <div class="progress-wrap"><label class="progress-labels" for="timeline"><span>OVERVIEW / PŘEHLED</span><span>90 SECONDS / SEKUND</span></label><input id="timeline" type="range" min="0" max="90" step="0.05" value="0" aria-label="Overview timeline / Časová osa přehledu"></div>
+      <div class="progress-wrap"><label class="progress-labels" for="timeline"><span>OVERVIEW / PŘEHLED</span><span>60 SECONDS / SEKUND</span></label><input id="timeline" type="range" min="0" max="60" step="0.05" value="0" aria-label="Overview timeline / Časová osa přehledu"></div>
       <button class="control" id="about" type="button" aria-expanded="false">About data<span class="cs" lang="cs">O datech</span></button>
     </div>
     <div class="credit">data base / databáze © IPR Praha · CC BY 4.0</div>
@@ -117,7 +124,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
   <script>
   (() => {
     'use strict';
-    const DURATION=90, reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const DURATION=60, reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
     const cityData=JSON.parse(document.querySelector('#city-data').textContent);
     const planData=JSON.parse(document.querySelector('#plan-data').textContent);
     const agreementData=JSON.parse(document.querySelector('#agreement-data').textContent);
@@ -132,14 +139,14 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     };
     const chapters=[
       {at:0,layer:'city',site:null,eyeEn:'01 — All Prague',eyeCs:'Celá Praha',cs:'57 městských částí.<br>Jeden plán.',en:'57 city districts.<br>One plan.',csLead:'Přesná hranice celého města podle otevřených dat IPR Praha.',enLead:'The complete, exact city boundary from IPR Prague open data.',height:108},
-      {at:12,layer:'transform',site:'bubny',eyeEn:'02 — Bubny–Zátory',eyeCs:'Bubny–Zátory',cs:'Z kolejiště<br>městská čtvrť.',en:'From rail yard<br>to city district.',csLead:'Plán mění velký brownfield uvnitř města na smíšenou čtvrť napojenou na stávající Prahu.',enLead:'The plan turns a major inner-city brownfield into a mixed district connected to existing Prague.',height:32},
-      {at:26,layer:'transform',site:'zizkov',eyeEn:'03 — Žižkov Freight Station',eyeCs:'Nákladové nádraží Žižkov',cs:'Město místo<br>nevyužité dráhy.',en:'City in place of<br>underused railway land.',csLead:'Nákladové nádraží Žižkov je jednou z největších transformačních lokalit, pro které plán stanovuje nový charakter.',enLead:'Žižkov Freight Station is one of the largest transformation sites where the plan defines a new character.',height:31},
-      {at:40,layer:'transform',site:'bohdalec',eyeEn:'04 — Bohdalec–Slatiny–Strašnice',eyeCs:'Bohdalec–Slatiny–Strašnice',cs:'Nové vazby přes<br>průmyslové území.',en:'New links across<br>industrial land.',csLead:'Rozsáhlé transformační plochy mají spojit dnes roztříštěné území a umožnit městskou zástavbu.',enLead:'Large transformation areas can reconnect fragmented land and enable urban development.',height:34},
-      {at:54,layer:'develop',site:'pisnice',eyeEn:'05 — Písnice',eyeCs:'Písnice',cs:'Metro D mění<br>jih města.',en:'Metro D reshapes<br>the city’s south.',csLead:'Plán upravuje Písnici kolem budoucího depa metra D a vymezuje zde rozvojové i transformační plochy.',enLead:'The plan adjusts Písnice around the future Metro D depot, defining development and transformation areas.',height:38},
-      {at:68,layer:'develop',site:'letnany',eyeEn:'06 — Letňany',eyeCs:'Letňany',cs:'Výstavba u<br>nového terminálu.',en:'Growth around<br>a new terminal.',csLead:'U budoucí vysokorychlostní stanice Praha sever plán připravuje rozsáhlou výstavbu.',enLead:'The plan prepares substantial development around the future Prague North high-speed rail station.',height:37},
-      {at:80,layer:'agreement',site:null,eyeEn:'07 — Clearer rules',eyeCs:'Jasnější pravidla',cs:'Snazší povolování.<br>Férovější dohoda.',en:'Easier permitting.<br>Fairer agreements.',csLead:'Jednodušší výpočet kapacity a povinné plánovací smlouvy ve vymezených územích dávají stavebníkům i městu předvídatelnější pravidla.',enLead:'Simpler capacity calculations and required planning agreements in designated areas give builders and the city more predictable rules.',height:112}
+      {at:8,layer:'transform',site:'bubny',eyeEn:'02 — Bubny–Zátory',eyeCs:'Bubny–Zátory',cs:'Z kolejiště<br>městská čtvrť.',en:'From rail yard<br>to city district.',csLead:'Plán mění velký brownfield uvnitř města na smíšenou čtvrť napojenou na stávající Prahu.',enLead:'The plan turns a major inner-city brownfield into a mixed district connected to existing Prague.',height:32},
+      {at:17.333,layer:'transform',site:'zizkov',eyeEn:'03 — Žižkov Freight Station',eyeCs:'Nákladové nádraží Žižkov',cs:'Město místo<br>nevyužité dráhy.',en:'City in place of<br>underused railway land.',csLead:'Nákladové nádraží Žižkov je jednou z největších transformačních lokalit, pro které plán stanovuje nový charakter.',enLead:'Žižkov Freight Station is one of the largest transformation sites where the plan defines a new character.',height:31},
+      {at:26.667,layer:'transform',site:'bohdalec',eyeEn:'04 — Bohdalec–Slatiny–Strašnice',eyeCs:'Bohdalec–Slatiny–Strašnice',cs:'Nové vazby přes<br>průmyslové území.',en:'New links across<br>industrial land.',csLead:'Rozsáhlé transformační plochy mají spojit dnes roztříštěné území a umožnit městskou zástavbu.',enLead:'Large transformation areas can reconnect fragmented land and enable urban development.',height:34},
+      {at:36,layer:'develop',site:'pisnice',eyeEn:'05 — Písnice',eyeCs:'Písnice',cs:'Metro D mění<br>jih města.',en:'Metro D reshapes<br>the city’s south.',csLead:'Plán upravuje Písnici kolem budoucího depa metra D a vymezuje zde rozvojové i transformační plochy.',enLead:'The plan adjusts Písnice around the future Metro D depot, defining development and transformation areas.',height:38},
+      {at:45.333,layer:'develop',site:'letnany',eyeEn:'06 — Letňany',eyeCs:'Letňany',cs:'Výstavba u<br>nového terminálu.',en:'Growth around<br>a new terminal.',csLead:'U budoucí vysokorychlostní stanice Praha sever plán připravuje rozsáhlou výstavbu.',enLead:'The plan prepares substantial development around the future Prague North high-speed rail station.',height:37},
+      {at:53.333,layer:'agreement',site:null,eyeEn:'07 — Clearer rules',eyeCs:'Jasnější pravidla',cs:'Snazší povolování.<br>Férovější dohoda.',en:'Easier permitting.<br>Fairer agreements.',csLead:'Jednodušší výpočet kapacity a povinné plánovací smlouvy ve vymezených územích dávají stavebníkům i městu předvídatelnější pravidla.',enLead:'Simpler capacity calculations and required planning agreements in designated areas give builders and the city more predictable rules.',height:112}
     ];
-    const ui={scene:document.querySelector('#scene'),seconds:document.querySelector('#seconds'),play:document.querySelector('#play'),timeline:document.querySelector('#timeline'),about:document.querySelector('#about'),info:document.querySelector('#info'),close:document.querySelector('#close'),chapter:document.querySelector('#chapter'),eyebrow:document.querySelector('#eyebrow'),headline:document.querySelector('#headline'),lede:document.querySelector('#lede'),legend:[...document.querySelectorAll('.legend li')]};
+    const ui={scene:document.querySelector('#scene'),seconds:document.querySelector('#seconds'),play:document.querySelector('#play'),timeline:document.querySelector('#timeline'),about:document.querySelector('#about'),info:document.querySelector('#info'),close:document.querySelector('#close'),chapter:document.querySelector('#chapter'),chapterCs:document.querySelector('#chapter-cs'),eyebrow:document.querySelector('#eyebrow'),eyebrowCs:document.querySelector('#eyebrow-cs'),headline:document.querySelector('#headline'),headlineCs:document.querySelector('#headline-cs'),lede:document.querySelector('#lede'),ledeCs:document.querySelector('#lede-cs'),legend:[...document.querySelectorAll('.legend li')]};
     const isMobile=matchMedia('(max-width:760px)').matches||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
     const fallbackCanvas=document.createElement('canvas'),fallbackContext=fallbackCanvas.getContext('2d');
     fallbackCanvas.className='map-fallback';fallbackCanvas.setAttribute('aria-hidden','true');fallbackCanvas.style.zIndex='0';ui.scene.appendChild(fallbackCanvas);
@@ -198,9 +205,9 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
     function chapterTarget(chapter) { return chapter.site?project([sites[chapter.site].lon,sites[chapter.site].lat]):new THREE.Vector2(0,0); }
     let current=-1;
     function updateChapter(time) {
-      const index=chapterAt(time);if(index===current)return;current=index;const data=chapters[index];ui.chapter.classList.add('changing');
+      const index=chapterAt(time);if(index===current)return;current=index;const data=chapters[index];ui.chapter.classList.add('changing');ui.chapterCs.classList.add('changing');
       drawFallback(data);
-      setTimeout(()=>{ui.eyebrow.innerHTML=`${data.eyeEn}<span class="cs" lang="cs">${data.eyeCs}</span>`;ui.headline.innerHTML=`${data.en}<span class="cs" lang="cs">${data.cs}</span>`;ui.lede.innerHTML=`${data.enLead}<span class="cs" lang="cs">${data.csLead}</span>`;ui.legend.forEach(item=>item.classList.toggle('active',item.dataset.layer===data.layer));ui.chapter.classList.remove('changing');},reduceMotion?0:160);
+      setTimeout(()=>{ui.eyebrow.textContent=data.eyeEn;ui.eyebrowCs.textContent=data.eyeCs;ui.headline.innerHTML=data.en;ui.headlineCs.innerHTML=data.cs;ui.lede.textContent=data.enLead;ui.ledeCs.textContent=data.csLead;ui.legend.forEach(item=>item.classList.toggle('active',item.dataset.layer===data.layer));ui.chapter.classList.remove('changing');ui.chapterCs.classList.remove('changing');},reduceMotion?0:160);
     }
     function updateLayers(time) {
       const data=chapters[chapterAt(time)],pulse=.78+Math.sin(time*2.3)*.18;
@@ -210,7 +217,7 @@ function(t,e){"object"==typeof exports&&"undefined"!=typeof module?e(exports):"f
       labelGroup.children.forEach(label=>{const active=data.site===label.userData.site;label.material.opacity=active?1:0;label.scale.set(active?17:14,active?3.07:2.53,1);});
       markerGroup.children.forEach(marker=>{const active=data.site===marker.userData.site;marker.visible=active;if(active){const scale=1+(.22*Math.sin(time*3));marker.scale.setScalar(scale);marker.children[0].material.opacity=.92;marker.children[1].material.opacity=1;}});
     }
-    let elapsed=reduceMotion?80:0,playing=!reduceMotion,last=performance.now(),dragging=false;
+    let elapsed=reduceMotion?53.333:0,playing=!reduceMotion,last=performance.now(),dragging=false;
     function update(time){cameraAt(time);updateChapter(time);updateLayers(time);ui.seconds.textContent=String(Math.floor(time)).padStart(2,'0');if(!dragging)ui.timeline.value=time;ui.timeline.style.setProperty('--progress',`${time/DURATION*100}%`);}
     function animate(now){requestAnimationFrame(animate);const delta=Math.min((now-last)/1000,.1);last=now;if(playing){elapsed+=delta;if(elapsed>=DURATION){elapsed=DURATION;setPlaying(false);}}update(elapsed);if(renderer)renderer.render(scene,camera);}
     function setPlaying(value){playing=value;ui.play.setAttribute('aria-pressed',String(!value));ui.play.innerHTML=value?'Pause<span class="cs" lang="cs">Pozastavit</span>':elapsed>=DURATION?'Restart<span class="cs" lang="cs">Znovu</span>':'Play<span class="cs" lang="cs">Přehrát</span>';}
